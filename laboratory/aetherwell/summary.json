@@ -1,0 +1,20 @@
+{
+  "case": "ÆtherWell / Phoenix",
+  "revision": "PRV-001 r1",
+  "source": "AW-CLIM-001 r1, 2026-12-17, selected annual outputs rounded to 0.001 L",
+  "weather": "Open-Meteo ERA5, Phoenix, 2025, one modeled year",
+  "status": "Computational draft, unverified. Human review required. All holds unchanged.",
+  "authority_effect": "none",
+  "units": "modeled raw L/year before treatment and service losses",
+  "direct": 172.240,
+  "sorption": {
+    "baseline": {"liters": 306.801, "capacity_kg": "2.015", "fill_h": 12, "release_h": 8},
+    "adverse": {"liters": 104.054, "capacity_kg": "2.015 * 0.5 * min(1, RH_percent / 30)", "fill_h": 24, "release_h": 16}
+  },
+  "difference_from_direct": {"baseline": 134.561, "adverse": -68.186},
+  "zero_control": "With no heat sink both routes produced zero modeled raw liters.",
+  "finding": "The ranking reverses under combined changes. No robust advantage established.",
+  "limits": "Summary arithmetic only. No hourly replay, field validation, cost parity, water safety or reliability claim.",
+  "challenge": "Which measured humidity, temperature and cycle data support the capacity and timing assumptions?",
+  "contribute": "https://tymehall.org/contribute/"
+}
