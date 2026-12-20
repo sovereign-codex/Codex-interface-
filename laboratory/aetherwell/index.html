@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÆtherWell · Collecting water from Phoenix air | Tyme Hall</title>
+<link rel="alternate" type="application/json" href="summary.json">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091525;color:#ebf3fb;font:1rem/1.55 system-ui,sans-serif}
+main,nav{max-width:720px;margin:auto;padding:1.2rem}nav{display:flex;justify-content:space-between;border-bottom:1px solid #30465b}
+a{color:#8ce4de;text-underline-offset:4px}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(2rem,6vw,3.35rem);margin:.6em 0}h2{margin-top:1.6em}
+small,.note{color:#b9cadd}.tag{color:#8ce4de;font-size:.8rem;font-weight:700;letter-spacing:.12em}
+figure{background:#12263a;padding:1.2em;border-radius:16px;margin:1.6em 0}section{border-top:1px solid #30465b;margin-top:2em}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25em;font-variant-numeric:tabular-nums;margin-top:1.15em}
+.track{background:#283e53;border-radius:5px;margin:.45em 0}.track div{height:12px;border-radius:5px;background:#76d7ce}
+summary{cursor:pointer;color:#8ce4de;padding:.75rem 0}li{margin-bottom:.6em}strong{color:#ffce93}a:focus-visible,summary:focus-visible{outline:3px solid #ffce93}
+</style>
+</head>
+<body>
+<nav><a href="../../">Tyme Hall</a><a href="../">Research cases</a></nav>
+<main>
+<p class="tag">ÆTHERWELL &nbsp; / &nbsp; PHOENIX, AZ &nbsp; / &nbsp; 01</p>
+<h1>Which method collects more water from desert air?</h1>
+<p>One approach cools air until water condenses. The other traps moisture in a material, then uses heat to release it for collection. Researchers call this second approach sorption.</p>
+<p><strong>The lead changed hands.</strong> Sorption came out ahead in the baseline model. When we assumed the material held less moisture and cycled more slowly, direct cooling won.</p>
+<p class="note">Computational draft · No field measurements · Human review pending</p>
+<figure>
+<figcaption><b>Modeled raw water</b><br><small>Liters per year · Phoenix, 2025 weather</small></figcaption>
+<div class="row">Sorption · baseline <b>306.801</b></div>
+<div class="track"><div style="width:100%"></div></div>
+<div class="row">Direct cooling <b>172.240</b></div>
+<div class="track"><div style="width:56.14%;background:#91baff"></div></div>
+<div class="row">Sorption · adverse <b>104.054</b></div>
+<div class="track"><div style="width:33.92%;background:#ffbf80"></div></div>
+<p><small>Two scenarios for the same sorption system. Both use the same direct cooling comparison. Extra digits let you check the math.</small></p>
+</figure>
+<h2>What changed?</h2>
+<p>The baseline assumes the bed can hold 2.015 kg of water at every humidity, with 12 hours to fill and 8 to release. That constant capacity is unverified.</p>
+<p>The adverse case halves capacity, reduces it further below 30% relative humidity and doubles the fill and release times to 24 and 16 hours. These are stress-test assumptions. Changing them together leaves the cause of the reversal unresolved.</p>
+<p>Both methods also need somewhere to discharge heat. When the model removed that heat sink, both produced <strong>zero liters</strong>.</p>
+<section>
+<h2>Check the comparison</h2>
+<p>Subtract direct cooling from each sorption result. Positive means more raw water than direct cooling.</p>
+<ul><li>306.801 − 172.240 = <b>+134.561 L/year</b></li>
+<li>104.054 − 172.240 = <b>−68.186 L/year</b></li></ul>
+<details><summary>How much of a drop erases the lead?</summary>
+<p>134.561 ÷ 306.801 × 100 ≈ <b>43.86%</b> of baseline sorption output. The modeled decline was 202.747 ÷ 306.801 × 100 ≈ <b>66.08%</b>. Neither percentage estimates how likely a scenario is.</p></details>
+<p>We cannot conclude that sorption consistently wins. Moisture absorbed by a material differs from liquid collected. Raw volume alone cannot establish delivery, affordability, hybrid cost parity or drinking water safety.</p>
+<p class="note">Source · AW-CLIM-001 r1, 17 December 2026. One year of hourly Open-Meteo ERA5 weather for Phoenix. This summary supports arithmetic checks only. The hourly simulation and underlying records remain private.</p>
+<p><a href="summary.json">Inspect the summary data (JSON)</a></p>
+</section>
+<section>
+<h2>What would change the conclusion?</h2>
+<p>Can you point to measurements of how much liquid a bed actually yields at different temperatures and humidities? Include cycle duration and distinguish water captured, released and collected. A useful next test would vary capacity and cycle time separately.</p>
+<p><a href="../../contribute/">How to challenge this result →</a></p>
+<p>Use the linked GitHub Issues route. Identify ÆtherWell and include your observation, evidence, interpretation and proposed correction. Issues are public. Omit private data.</p>
+<p class="note">Tyme Hall is a founder-led project in development. Human maintainers decide which corrections to accept. A submission promises no review and confers no authority. All verification holds remain in place.</p>
+</section>
+</main>
+</body></html>
